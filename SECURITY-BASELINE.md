@@ -16,6 +16,7 @@ jobs:
 - The pipeline is event-driven only (pull requests, pushes to the default branch, manual dispatch). It is report-only unless a caller sets `enforce-secrets` / `enforce-vulns`.
 - Only repositories owned by CorpDK call this copy. Other owners have their own `pipelines` repository.
 - Releases are tagged `security-vX.Y.Z`. Tool tarballs (Trivy, TruffleHog, actionlint) are pinned by SHA-256 and every action by commit SHA.
-- `security-self-lint.yml` runs actionlint and zizmor on these files on every pull request.
+- `security-self-lint.yml` runs actionlint and zizmor on these files on every pull request. It also checks that the redactor inlined in `security-scan.yml` matches `scripts/trufflehog_redact.py`; regenerate it with `python3 -I scripts/render_inline_redactor.py`.
+- **`security-v0.1.1` is broken (its TruffleHog job fails at the redactor checkout) and must not be used.** Use `security-v0.1.2` or later.
 
 Design and decisions: `Limitless-Enterprise/srs`, `cross-app/W-0001-security-baseline/`.
